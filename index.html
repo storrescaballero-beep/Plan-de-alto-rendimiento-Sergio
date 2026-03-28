@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan de Alto Rendimiento de Sergio | V3 PRO</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0f172a;
+      --panel: rgba(15, 23, 42, 0.88);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --cyan: #22d3ee;
+      --lime: #a3e635;
+      --orange: #fb923c;
+      --violet: #8b5cf6;
+      --rose: #fb7185;
+      --yellow: #facc15;
+      --green: #4ade80;
+      --blue: #38bdf8;
+      --shadow: 0 20px 45px rgba(0,0,0,.28);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(34,211,238,.18), transparent 24%),
+        radial-gradient(circle at top right, rgba(139,92,246,.16), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(163,230,53,.12), transparent 22%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1420px, calc(100% - 22px));
+      margin: 16px auto 44px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(34,211,238,.15), rgba(139,92,246,.14), rgba(163,230,53,.10));
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      margin-bottom: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.02;
+      letter-spacing: -.03em;
+    }
+
+    .name-accent {
+      background: linear-gradient(135deg, var(--cyan), var(--lime));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 900px;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .status-badge {
+      min-width: 240px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(15,23,42,.76);
+      text-align: center;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .status-badge-main {
+      display: block;
+    }
+
+    .status-badge small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat, .button, .tabs, .panel, .feedback-banner {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .10em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .progress-shell {
+      width: 100%;
+      height: 13px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,.08);
+      margin-top: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--lime));
+      transition: width .35s ease;
+    }
+
+    .button {
+      font: inherit;
+      color: var(--text);
+      font-weight: 900;
+      min-height: 88px;
+      cursor: pointer;
+      transition: transform .16s ease, filter .16s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .button .sub { display:block; margin-top:6px; font-size:12px; color:var(--muted); font-weight:700; }
+
+    .button.primary { background: linear-gradient(135deg, rgba(34,211,238,.20), rgba(56,189,248,.10)); border-color: rgba(34,211,238,.36); }
+    .button.secondary { background: linear-gradient(135deg, rgba(139,92,246,.22), rgba(59,130,246,.10)); border-color: rgba(139,92,246,.35); }
+    .button.success { background: linear-gradient(135deg, rgba(34,197,94,.20), rgba(163,230,53,.12)); border-color: rgba(74,222,128,.34); }
+    .button.danger { background: linear-gradient(135deg, rgba(244,63,94,.20), rgba(127,29,29,.16)); border-color: rgba(251,113,133,.30); }
+
+    .feedback-banner {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(15,23,42,.96), rgba(30,41,59,.92));
+    }
+
+    .feedback-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 900;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .feedback-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .feedback-text {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .feedback-score {
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+      padding: 12px;
+      background: rgba(15,23,42,.78);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(34,211,238,.20), rgba(163,230,53,.18));
+      border-color: rgba(34,211,238,.34);
+    }
+
+    .view { display:none; }
+    .view.active { display:block; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr .8fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .box-title {
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .summary-number {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .mini-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      min-height: 170px;
+      align-items: end;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar-wrap {
+      height: 120px;
+      width: 100%;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 30px;
+      min-height: 8px;
+      border-radius: 12px 12px 6px 6px;
+      background: linear-gradient(180deg, var(--cyan), var(--violet), var(--lime));
+      box-shadow: 0 8px 22px rgba(34,211,238,.18);
+    }
+
+    .bar-label, .bar-value { font-size: 11px; color: var(--muted); text-align:center; }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+      max-height: 380px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .history-item {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 16px;
+    }
+
+    .cards, .side, .block-extras-list { display: grid; gap: 16px; }
+
+    .card {
+      background: linear-gradient(180deg, rgba(15,23,42,.95), rgba(17,24,39,.92));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: var(--block-color, var(--cyan));
+      opacity: .92;
+    }
+
+    .card.done {
+      border-color: rgba(74,222,128,.32);
+      box-shadow: 0 22px 44px rgba(16,185,129,.08), var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .02em;
+      color: #08101f;
+      background: linear-gradient(135deg, var(--block-color, var(--cyan)), rgba(255,255,255,.9));
+      margin-bottom: 10px;
+    }
+
+    .time {
+      color: var(--yellow);
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .title {
+      font-size: 24px;
+      line-height: 1.08;
+      font-weight: 900;
+      margin-bottom: 6px;
+      letter-spacing: -.02em;
+    }
+
+    .objective {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+      max-width: 760px;
+    }
+
+    .counter {
+      min-width: 90px;
+      text-align: center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .counter strong {
+      display:block;
+      font-size: 26px;
+      line-height:1;
+      margin-bottom:4px;
+    }
+
+    .counter span { font-size: 12px; color: var(--muted); }
+
+    .tasks, .block-extras-list { display:grid; gap:10px; margin-top:14px; }
+
+    .task, .extra-task-item {
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .task input[type="checkbox"], .extra-task-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--block-color, var(--orange));
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .task label, .extra-task-title {
+      flex: 1;
+      line-height: 1.35;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .task.checked label, .extra-task-item.done .extra-task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .block-tools {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255,255,255,.10);
+    }
+
+    .inline-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .task-input, .notes {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(9,15,28,.92);
+      color: var(--text);
+      padding: 14px;
+      font: inherit;
+      outline: none;
+    }
+
+    .task-input:focus, .notes:focus {
+      border-color: rgba(34,211,238,.46);
+      box-shadow: 0 0 0 3px rgba(34,211,238,.14);
+    }
+
+    .notes {
+      min-height: 180px;
+      resize: vertical;
+    }
+
+    .block-extra-meta, .footer-note, .mini-text {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .pill-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.06);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .icon-btn {
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .icon-btn.delete {
+      color: #ffe4e6;
+      border-color: rgba(251,113,133,.26);
+      background: rgba(127,29,29,.24);
+    }
+
+    .icon-btn.edit {
+      color: #ecfeff;
+      border-color: rgba(34,211,238,.26);
+      background: rgba(8,47,73,.28);
+    }
+
+    .empty-state {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px dashed rgba(255,255,255,.16);
+      color: var(--muted);
+      text-align:center;
+    }
+
+    @media (max-width: 1180px) {
+      .toolbar, .dashboard-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 980px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .toolbar, .dashboard-grid { grid-template-columns: 1fr; }
+      .container { width: min(100% - 14px, 100%); }
+      .card-header, .feedback-banner { grid-template-columns: 1fr; display: grid; }
+      .feedback-banner { gap: 10px; }
+      .inline-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>Plan de Alto Rendimiento de <span class="name-accent">Sergio</span></h1>
+          <p>
+            Esta versión ya no es una checklist simple. Es un sistema de ejecución con bloques de alto nivel,
+            tareas dinámicas por bloque, histórico funcional, dashboard útil y feedback por hitos para que veas
+            si estás construyendo o solo entreteniéndote.
+          </p>
+        </div>
+        <div class="status-badge" id="statusBadge">
+          <span class="status-badge-main" id="statusBadgeMain">Modo ejecución</span>
+          <small id="statusBadgeSub">Hoy no se regala el día</small>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="stat">
+          <div class="stat-label">Progreso total</div>
+          <div class="stat-value" id="progressValue">0%</div>
+          <div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Tareas completadas</div>
+          <div class="stat-value" id="completedTasks">0 / 0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Fecha</div>
+          <div class="stat-value" id="todayLabel" style="font-size:20px"></div>
+        </div>
+        <button class="button primary" id="markAllBtn" type="button">Completar base<span class="sub">marca lo fijo del día</span></button>
+        <button class="button success" id="saveDayBtn" type="button">Guardar día<span class="sub">fuerza histórico ahora</span></button>
+        <button class="button danger" id="resetBtn" type="button">Reiniciar hoy<span class="sub">borra checks y notas</span></button>
+      </div>
+
+      <div class="feedback-banner" id="feedbackBanner">
+        <div class="feedback-icon" id="feedbackIcon">⚠️</div>
+        <div>
+          <div class="feedback-title" id="feedbackTitle">Todavía no arrancas en serio</div>
+          <div class="feedback-text" id="feedbackText">Estás ocupado, no estás avanzando. Empieza por ejecutar lo esencial.</div>
+        </div>
+        <div class="feedback-score" id="feedbackScore">0%</div>
+      </div>
+    </section>
+
+    <section class="tabs">
+      <button class="tab-btn active" data-view="todayView">Hoy</button>
+      <button class="tab-btn" data-view="dashboardView">Dashboard</button>
+    </section>
+
+    <section class="view active" id="todayView">
+      <div class="main-grid">
+        <section class="cards" id="cardsContainer"></section>
+        <aside class="side">
+          <div class="card" style="--block-color: var(--cyan);">
+            <h3 style="margin-top:0;">Sistema base</h3>
+            <div class="pill-row" style="margin:0 0 10px 0;">
+              <span class="pill">Bloques claros</span>
+              <span class="pill">Tareas dinámicas</span>
+              <span class="pill">Histórico real</span>
+              <span class="pill">Feedback útil</span>
+            </div>
+            <div class="mini-text">Quita fricción. Mantén lo importante. Mide para no engañarte.</div>
+          </div>
+
+          <div class="card" style="--block-color: var(--lime);">
+            <h3 style="margin-top:0;">Notas del día</h3>
+            <textarea id="dailyNotes" class="notes" placeholder="Qué aprendiste, qué bloqueaste, qué toca mañana..."></textarea>
+            <div class="footer-note">Las notas y el porcentaje se guardan en el histórico diario.</div>
+          </div>
+
+          <div class="card" style="--block-color: var(--orange);">
+            <h3 style="margin-top:0;">Ideas de tareas base</h3>
+            <div class="pill-row">
+              <span class="pill">Acción comercial</span>
+              <span class="pill">Aprendizaje aplicado</span>
+              <span class="pill">Lectura/reflexión</span>
+              <span class="pill">Recuperación física</span>
+              <span class="pill">Plan de mañana</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="dashboardView">
+      <div class="dashboard-grid">
+        <div class="panel">
+          <div class="box-title">Últimos 7 días</div>
+          <div class="mini-chart" id="miniChart"></div>
+        </div>
+        <div class="panel">
+          <div class="box-title">Promedio 7 días</div>
+          <div class="summary-number" id="avg7Days">0%</div>
+          <div class="muted">Tu media reciente. Aquí se ve si hay patrón o postureo.</div>
+        </div>
+        <div class="panel">
+          <div class="box-title">Racha activa</div>
+          <div class="summary-number" id="currentStreak">0</div>
+          <div class="muted">Días seguidos por encima del 70%.</div>
+        </div>
+        <div class="panel">
+          <div class="box-title">Bloque más débil</div>
+          <div class="summary-number" id="weakestBlock">-</div>
+          <div class="muted" id="weakestBlockText">Todavía faltan datos reales.</div>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <div class="panel">
+          <div class="box-title">Histórico de días</div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+        <div class="panel">
+          <div class="box-title">Mejor día</div>
+          <div class="summary-number" id="bestDayValue">0%</div>
+          <div class="muted" id="bestDayDate">Todavía sin datos.</div>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.08);margin:18px 0;">
+          <div class="box-title">Lectura automática del sistema</div>
+          <div class="muted" id="dashboardInsight">Todavía no hay suficiente uso. La app no hace magia; tú sí o no la usas.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const defaultPlanBlocks = [
+        {
+          id: "energia",
+          icon: "💪",
+          color: "var(--orange)",
+          time: "Mañana + tarde",
+          category: "Energía",
+          title: "Cuerpo y energía",
+          objective: "Mover el cuerpo, recuperar bien y sostener energía alta durante el día.",
+          baseTasks: [
+            { id: "energia-1", label: "Entrenamiento / movimiento principal" },
+            { id: "energia-2", label: "Recuperación, movilidad o respiración" }
+          ]
+        },
+        {
+          id: "crecimiento",
+          icon: "🧠",
+          color: "var(--cyan)",
+          time: "Bloque profundo",
+          category: "Crecimiento",
+          title: "Aprendizaje aplicado",
+          objective: "Aprender algo que se transforme en capacidad real, no solo consumo.",
+          baseTasks: [
+            { id: "crecimiento-1", label: "IA, inglés o aprendizaje con aplicación" },
+            { id: "crecimiento-2", label: "Extraer una idea útil y bajarla a tierra" }
+          ]
+        },
+        {
+          id: "negocio",
+          icon: "💼",
+          color: "var(--lime)",
+          time: "Bloque de impacto",
+          category: "Negocio",
+          title: "Negocio y dinero",
+          objective: "Hacer trabajo que mueva oportunidades, oferta, clientes o posicionamiento real.",
+          baseTasks: [
+            { id: "negocio-1", label: "Acción comercial o avance de negocio" },
+            { id: "negocio-2", label: "Construcción de oferta, sistema o propuesta" }
+          ]
+        },
+        {
+          id: "operativo",
+          icon: "⚙️",
+          color: "var(--violet)",
+          time: "Bloque corto",
+          category: "Operativo",
+          title: "Operativo y orden",
+          objective: "Mantener la máquina limpia sin convertir el día en pura administración.",
+          baseTasks: [
+            { id: "operativo-1", label: "Organización, casa o gestión necesaria" },
+            { id: "operativo-2", label: "Cerrar una fricción o pendiente importante" }
+          ]
+        },
+        {
+          id: "claridad",
+          icon: "📚",
+          color: "var(--yellow)",
+          time: "Bloque mental",
+          category: "Claridad",
+          title: "Claridad y reflexión",
+          objective: "Leer, pensar y elevar criterio. Sin profundidad te vuelves reactivo.",
+          baseTasks: [
+            { id: "claridad-1", label: "Lectura o reflexión estratégica" },
+            { id: "claridad-2", label: "Anotar una idea, insight o decisión" }
+          ]
+        },
+        {
+          id: "cierre",
+          icon: "🎯",
+          color: "var(--rose)",
+          time: "Final del día",
+          category: "Cierre",
+          title: "Cierre y preparación",
+          objective: "Cerrar el día con intención para no improvisar mañana.",
+          baseTasks: [
+            { id: "cierre-1", label: "Revisión honesta del día" },
+            { id: "cierre-2", label: "Definir 3 prioridades de mañana" }
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = "sergio_plan_diario_v3_pro";
+      let state;
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function safeSetText(id, value) {
+        const el = byId(id);
+        if (el) el.textContent = value;
+      }
+
+      function getTodayKey(date = new Date()) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function formatTodayLabel() {
+        return new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+      }
+
+      function formatDateLabel(dateString) {
+        const date = new Date(`${dateString}T12:00:00`);
+        return new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric", month: "short" }).format(date);
+      }
+
+      function capitalize(text) {
+        return text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
+      }
+
+      function cloneBlocks() {
+        return JSON.parse(JSON.stringify(defaultPlanBlocks));
+      }
+
+      function createDefaultState() {
+        return {
+          dateKey: getTodayKey(),
+          blocks: cloneBlocks(),
+          today: {
+            baseTasks: {},
+            extraTasks: {},
+            notes: ""
+          },
+          history: {}
+        };
+      }
+
+      function buildDaySnapshot(sourceState) {
+        const blocks = sourceState.blocks || [];
+        const blockStats = {};
+        let totalCompleted = 0;
+        let totalTasks = 0;
+
+        blocks.forEach(block => {
+          const baseCompleted = block.baseTasks.filter(task => !!sourceState.today.baseTasks[task.id]).length;
+          const extras = block.extraTasks || [];
+          const extraCompleted = extras.filter(task => !!sourceState.today.extraTasks[task.id]).length;
+          const completed = baseCompleted + extraCompleted;
+          const total = block.baseTasks.length + extras.length;
+          totalCompleted += completed;
+          totalTasks += total;
+          blockStats[block.id] = {
+            title: block.title,
+            completed,
+            total,
+            percentage: total === 0 ? 0 : Math.round((completed / total) * 100)
+          };
+        });
+
+        return {
+          percentage: totalTasks === 0 ? 0 : Math.round((totalCompleted / totalTasks) * 100),
+          completed: totalCompleted,
+          total: totalTasks,
+          notes: sourceState.today.notes || "",
+          blockStats,
+          savedAt: new Date().toISOString()
+        };
+      }
+
+      function rotateDay(prev) {
+        const temp = JSON.parse(JSON.stringify(prev));
+        const snapshot = buildDaySnapshot(temp);
+        if (temp.dateKey) temp.history[temp.dateKey] = snapshot;
+        return {
+          ...temp,
+          dateKey: getTodayKey(),
+          today: { baseTasks: {}, extraTasks: {}, notes: "" }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          let parsed = JSON.parse(raw);
+          if (!parsed.blocks) parsed.blocks = cloneBlocks();
+          if (!parsed.today) parsed.today = { baseTasks: {}, extraTasks: {}, notes: "" };
+          if (!parsed.history) parsed.history = {};
+          if (parsed.dateKey !== getTodayKey()) parsed = rotateDay(parsed);
+          return parsed;
+        } catch (error) {
+          console.error("Error cargando estado:", error);
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        state.history[state.dateKey] = buildDaySnapshot(state);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function getAllBaseTasks() {
+        return state.blocks.flatMap(block => block.baseTasks.map(task => ({ ...task, blockId: block.id })));
+      }
+
+      function getAllExtraTasks() {
+        return state.blocks.flatMap(block => (block.extraTasks || []).map(task => ({ ...task, blockId: block.id })));
+      }
+
+      function getBlockProgress(block) {
+        const baseTotal = block.baseTasks.length;
+        const baseCompleted = block.baseTasks.filter(task => !!state.today.baseTasks[task.id]).length;
+        const extras = block.extraTasks || [];
+        const extraTotal = extras.length;
+        const extraCompleted = extras.filter(task => !!state.today.extraTasks[task.id]).length;
+        return {
+          completed: baseCompleted + extraCompleted,
+          total: baseTotal + extraTotal
+        };
+      }
+
+      function getProgress() {
+        const baseTasks = getAllBaseTasks();
+        const extraTasks = getAllExtraTasks();
+        const completedBase = baseTasks.filter(task => !!state.today.baseTasks[task.id]).length;
+        const completedExtra = extraTasks.filter(task => !!state.today.extraTasks[task.id]).length;
+        const total = baseTasks.length + extraTasks.length;
+        const completed = completedBase + completedExtra;
+        const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+        return { completed, total, percentage };
+      }
+
+      function getFeedbackByPercentage(percentage) {
+        if (percentage >= 100) {
+          return {
+            icon: "🏆",
+            title: "Sigue así y sacarás tu mejor versión",
+            text: "Hoy no has improvisado. Has cumplido. Ahora repite esto hasta volverlo estándar.",
+            color: "var(--blue)",
+            badge: "Estándar élite",
+            badgeSub: "Este es el nivel"
+          };
+        }
+        if (percentage >= 70) {
+          return {
+            icon: "🚀",
+            title: "Aquí ya vas en serio",
+            text: "Ya estás por encima de la media. Lo importante ahora es sostenerlo y no aflojar.",
+            color: "var(--green)",
+            badge: "Modo serio",
+            badgeSub: "Sigue apretando"
+          };
+        }
+        if (percentage >= 50) {
+          return {
+            icon: "🟡",
+            title: "Vamos bien, pero no te relajes",
+            text: "Has arrancado. Ahora falta rematar. La diferencia está en cómo cierras el día.",
+            color: "var(--yellow)",
+            badge: "Progreso aceptable",
+            badgeSub: "Aún no basta"
+          };
+        }
+        return {
+          icon: "⚠️",
+          title: "Todavía no arrancas en serio",
+          text: "Estás ocupado, no estás avanzando. Empieza por ejecutar lo esencial.",
+          color: "var(--rose)",
+          badge: "Modo ejecución",
+          badgeSub: "Hoy no se regala el día"
+        };
+      }
+
+      function getHistoryEntries() {
+        state.history[state.dateKey] = buildDaySnapshot(state);
+        return Object.entries(state.history).sort((a, b) => b[0].localeCompare(a[0]));
+      }
+
+      function getLast7HistoryEntries() {
+        return getHistoryEntries().slice(0, 7).reverse();
+      }
+
+      function getAverage7Days() {
+        const entries = getLast7HistoryEntries();
+        if (!entries.length) return 0;
+        const total = entries.reduce((sum, [, data]) => sum + (data.percentage || 0), 0);
+        return Math.round(total / entries.length);
+      }
+
+      function getCurrentStreak() {
+        const entries = Object.entries(state.history).sort((a, b) => b[0].localeCompare(a[0]));
+        let streak = 0;
+        let cursor = new Date();
+        for (let i = 0; i < 120; i++) {
+          const key = getTodayKey(cursor);
+          const found = entries.find(([date]) => date === key);
+          if (found && (found[1].percentage || 0) >= 70) {
+            streak += 1;
+            cursor.setDate(cursor.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function getBestDay() {
+        const entries = getHistoryEntries();
+        if (!entries.length) return null;
+        return entries.reduce((best, current) => {
+          if (!best) return current;
+          return (current[1].percentage || 0) > (best[1].percentage || 0) ? current : best;
+        }, null);
+      }
+
+      function getWeakestBlock() {
+        const entries = getLast7HistoryEntries();
+        if (!entries.length) return null;
+        const acc = {};
+        entries.forEach(([, data]) => {
+          const stats = data.blockStats || {};
+          Object.entries(stats).forEach(([blockId, stat]) => {
+            if (!acc[blockId]) acc[blockId] = { title: stat.title, totalPercentage: 0, count: 0 };
+            acc[blockId].totalPercentage += stat.percentage || 0;
+            acc[blockId].count += 1;
+          });
+        });
+        const arr = Object.entries(acc).map(([id, value]) => ({
+          id,
+          title: value.title,
+          average: Math.round(value.totalPercentage / value.count)
+        }));
+        arr.sort((a, b) => a.average - b.average);
+        return arr[0] || null;
+      }
+
+      function getDashboardInsight() {
+        const avg = getAverage7Days();
+        const streak = getCurrentStreak();
+        const weak = getWeakestBlock();
+        if (!Object.keys(state.history).length) return "Todavía no hay suficiente uso. La app no hace magia; tú sí o no la usas.";
+        if (avg < 50) return `Tu sistema aún no está consolidado. El mayor agujero está en ${weak ? weak.title : 'la ejecución general'}. Menos intención y más cierre real.`;
+        if (avg < 70) return `Hay avance, pero aún no hay estándar. Tu punto más débil es ${weak ? weak.title : 'un bloque clave'}. Ahí se te va la consistencia.`;
+        if (streak >= 3) return `Ya estás construyendo patrón. Mantén la racha y refuerza ${weak ? weak.title : 'el bloque más flojo'} para no caer por el lado débil.`;
+        return "Vas sólido, pero todavía no puedes relajarte. Repite días fuertes hasta convertirlos en identidad.";
+      }
+
+      function renderHeader() {
+        const progressEl = byId("progressValue");
+        if (!progressEl) return;
+
+        const { completed, total, percentage } = getProgress();
+        const feedback = getFeedbackByPercentage(percentage);
+
+        safeSetText("progressValue", `${percentage}%`);
+        safeSetText("completedTasks", `${completed} / ${total}`);
+        safeSetText("todayLabel", capitalize(formatTodayLabel()));
+        safeSetText("feedbackIcon", feedback.icon);
+        safeSetText("feedbackTitle", feedback.title);
+        safeSetText("feedbackText", feedback.text);
+        safeSetText("feedbackScore", `${percentage}%`);
+        safeSetText("statusBadgeMain", feedback.badge);
+        safeSetText("statusBadgeSub", feedback.badgeSub);
+
+        const progressBar = byId("progressBar");
+        if (progressBar) progressBar.style.width = `${percentage}%`;
+
+        const notes = byId("dailyNotes");
+        if (notes) notes.value = state.today.notes;
+
+        const feedbackBanner = byId("feedbackBanner");
+        if (feedbackBanner) feedbackBanner.style.borderLeft = `4px solid ${feedback.color}`;
+
+        const statusBadge = byId("statusBadge");
+        if (statusBadge) {
+          statusBadge.style.boxShadow = `0 0 0 1px rgba(255,255,255,.05), 0 10px 26px color-mix(in srgb, ${feedback.color} 20%, transparent)`;
+        }
+      }
+
+      function renderCards() {
+        const container = byId("cardsContainer");
+        if (!container) return;
+        container.innerHTML = "";
+
+        state.blocks.forEach(block => {
+          const progress = getBlockProgress(block);
+          const isDone = progress.total > 0 && progress.completed === progress.total;
+          const baseTasksHTML = block.baseTasks.map(task => {
+            const checked = !!state.today.baseTasks[task.id];
+            return `
+              <div class="task ${checked ? 'checked' : ''}" style="--block-color:${block.color};">
+                <input type="checkbox" data-base-task="${task.id}" ${checked ? 'checked' : ''} />
+                <label>${task.label}</label>
+              </div>
+            `;
+          }).join("");
+
+          const extras = block.extraTasks || [];
+          const extraTasksHTML = extras.length ? extras.map(task => {
+            const checked = !!state.today.extraTasks[task.id];
+            return `
+              <div class="extra-task-item ${checked ? 'done' : ''}" style="--block-color:${block.color};">
+                <input type="checkbox" data-extra-task="${task.id}" ${checked ? 'checked' : ''} />
+                <div>
+                  <div class="extra-task-title">${task.title}</div>
+                  <div class="block-extra-meta">Tarea extra del bloque ${block.title}</div>
+                </div>
+                <button class="icon-btn edit" type="button" data-edit-extra="${task.id}">Editar</button>
+                <button class="icon-btn delete" type="button" data-delete-extra="${task.id}">Eliminar</button>
+              </div>
+            `;
+          }).join("") : `<div class="empty-state">Sin tareas extra. Añade solo lo que de verdad importe.</div>`;
+
+          const card = document.createElement("article");
+          card.className = `card ${isDone ? 'done' : ''}`;
+          card.style.setProperty("--block-color", block.color);
+          card.innerHTML = `
+            <div class="card-header">
+              <div>
+                <div class="tag">${block.icon} ${block.category}</div>
+                <div class="time">${block.time}</div>
+                <div class="title">${block.title}</div>
+                <div class="objective">${block.objective}</div>
+              </div>
+              <div class="counter">
+                <strong>${progress.completed}/${progress.total}</strong>
+                <span>hecho</span>
+              </div>
+            </div>
+
+            <div class="tasks">${baseTasksHTML}</div>
+
+            <div class="block-tools">
+              <div class="mini-text">Tareas extra de este bloque (sí cuentan en el porcentaje):</div>
+              <div class="block-extras-list">${extraTasksHTML}</div>
+              <div class="inline-form">
+                <input class="task-input" type="text" placeholder="Añadir tarea extra a ${block.title}" id="input-${block.id}" />
+                <button class="button secondary" type="button" data-add-extra="${block.id}">Añadir</button>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        attachTaskEvents();
+      }
+
+      function renderDashboard() {
+        const chart = byId("miniChart");
+        const historyList = byId("historyList");
+        if (!chart || !historyList) return;
+
+        const entries7 = getLast7HistoryEntries();
+        const allEntries = getHistoryEntries();
+        const best = getBestDay();
+        const weak = getWeakestBlock();
+
+        chart.innerHTML = entries7.length ? entries7.map(([date, data]) => `
+          <div class="bar-col">
+            <div class="bar-value">${data.percentage || 0}%</div>
+            <div class="bar-wrap"><div class="bar" style="height:${Math.max(data.percentage || 0, 8)}%"></div></div>
+            <div class="bar-label">${formatDateLabel(date)}</div>
+          </div>
+        `).join("") : '<div class="empty-state" style="grid-column:1/-1;">Todavía no hay histórico suficiente. Usa la app de verdad.</div>';
+
+        historyList.innerHTML = allEntries.length ? allEntries.map(([date, data]) => `
+          <div class="history-item">
+            <div>
+              <strong>${capitalize(formatDateLabel(date))}</strong><br>
+              <span class="muted">${data.completed || 0}/${data.total || 0} tareas · ${data.notes ? 'con notas' : 'sin notas'}</span>
+            </div>
+            <strong>${data.percentage || 0}%</strong>
+          </div>
+        `).join("") : '<div class="empty-state">Sin histórico aún. Si no registras, te contarás cuentos.</div>';
+
+        safeSetText("avg7Days", `${getAverage7Days()}%`);
+        safeSetText("currentStreak", String(getCurrentStreak()));
+        safeSetText("weakestBlock", weak ? `${weak.average}%` : "-");
+        safeSetText("weakestBlockText", weak ? `Tu bloque más flojo es ${weak.title}. Ahí se está rompiendo la consistencia.` : "Todavía faltan datos reales.");
+        safeSetText("bestDayValue", best ? `${best[1].percentage || 0}%` : "0%");
+        safeSetText("bestDayDate", best ? `Mejor registro: ${capitalize(formatDateLabel(best[0]))}` : "Todavía sin datos.");
+        safeSetText("dashboardInsight", getDashboardInsight());
+      }
+
+      function renderApp() {
+        renderHeader();
+        renderCards();
+        renderDashboard();
+      }
+
+      function attachTaskEvents() {
+        document.querySelectorAll("[data-base-task]").forEach(el => {
+          el.addEventListener("change", event => {
+            const id = event.target.dataset.baseTask;
+            state.today.baseTasks[id] = event.target.checked;
+            saveState();
+            renderApp();
+          });
+        });
+
+        document.querySelectorAll("[data-extra-task]").forEach(el => {
+          el.addEventListener("change", event => {
+            const id = event.target.dataset.extraTask;
+            state.today.extraTasks[id] = event.target.checked;
+            saveState();
+            renderApp();
+          });
+        });
+
+        document.querySelectorAll("[data-add-extra]").forEach(el => {
+          el.addEventListener("click", event => {
+            const blockId = event.target.dataset.addExtra;
+            const input = byId(`input-${blockId}`);
+            if (!input) return;
+            const title = input.value.trim();
+            if (!title) {
+              alert("Define una tarea concreta. Nada ambiguo.");
+              return;
+            }
+            const block = state.blocks.find(b => b.id === blockId);
+            if (!block) return;
+            if (!block.extraTasks) block.extraTasks = [];
+            block.extraTasks.unshift({ id: `${blockId}-extra-${Date.now()}`, title });
+            input.value = "";
+            saveState();
+            renderApp();
+          });
+        });
+
+        document.querySelectorAll("[data-delete-extra]").forEach(el => {
+          el.addEventListener("click", event => {
+            const taskId = event.target.dataset.deleteExtra;
+            state.blocks.forEach(block => {
+              block.extraTasks = (block.extraTasks || []).filter(task => task.id !== taskId);
+            });
+            delete state.today.extraTasks[taskId];
+            saveState();
+            renderApp();
+          });
+        });
+
+        document.querySelectorAll("[data-edit-extra]").forEach(el => {
+          el.addEventListener("click", event => {
+            const taskId = event.target.dataset.editExtra;
+            for (const block of state.blocks) {
+              const task = (block.extraTasks || []).find(t => t.id === taskId);
+              if (task) {
+                const next = prompt("Edita la tarea extra:", task.title);
+                if (next && next.trim()) {
+                  task.title = next.trim();
+                  saveState();
+                  renderApp();
+                }
+                break;
+              }
+            }
+          });
+        });
+      }
+
+      function bindStaticEvents() {
+        const notes = byId("dailyNotes");
+        if (notes) {
+          notes.addEventListener("input", event => {
+            state.today.notes = event.target.value;
+            saveState();
+          });
+        }
+
+        const markAllBtn = byId("markAllBtn");
+        if (markAllBtn) {
+          markAllBtn.addEventListener("click", () => {
+            getAllBaseTasks().forEach(task => {
+              state.today.baseTasks[task.id] = true;
+            });
+            saveState();
+            renderApp();
+          });
+        }
+
+        const saveDayBtn = byId("saveDayBtn");
+        if (saveDayBtn) {
+          saveDayBtn.addEventListener("click", () => {
+            saveState();
+            renderDashboard();
+            alert("Día guardado en el histórico.");
+          });
+        }
+
+        const resetBtn = byId("resetBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            const confirmed = confirm("Esto borrará checks y notas del día actual. ¿Seguro?");
+            if (!confirmed) return;
+            state.today = { baseTasks: {}, extraTasks: {}, notes: "" };
+            saveState();
+            renderApp();
+          });
+        }
+
+        document.querySelectorAll(".tab-btn").forEach(button => {
+          button.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+            document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
+            button.classList.add("active");
+            const target = byId(button.dataset.view);
+            if (target) target.classList.add("active");
+          });
+        });
+      }
+
+      function runSelfTests() {
+        console.assert(capitalize("sergio") === "Sergio", "capitalize debería poner mayúscula inicial");
+        console.assert(getTodayKey(new Date("2026-03-28T12:00:00")).length === 10, "getTodayKey debería devolver YYYY-MM-DD");
+        console.assert(getFeedbackByPercentage(0).badge === "Modo ejecución", "feedback 0% incorrecto");
+        console.assert(getFeedbackByPercentage(50).badge === "Progreso aceptable", "feedback 50% incorrecto");
+        console.assert(getFeedbackByPercentage(70).badge === "Modo serio", "feedback 70% incorrecto");
+        console.assert(getFeedbackByPercentage(100).badge === "Estándar élite", "feedback 100% incorrecto");
+      }
+
+      function init() {
+        state = loadState();
+        bindStaticEvents();
+        renderApp();
+        runSelfTests();
+
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js").catch(error => {
+              console.error("Error al registrar Service Worker:", error);
+            });
+          });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+    // Espera a que cargue todo el HTML
+  document.addEventListener("DOMContentLoaded", function () {
+
+    // Inicializa tu app (esto ya lo tienes en tu código)
+    if (typeof init === "function") {
+      init();
+    }
+
+    // Registrar Service Worker (PWA)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(() => console.log("Service Worker registrado"))
+          .catch(err => console.log("Error SW:", err));
+      });
+    }
+
+  });
+</script>
+</body>
+</html>
